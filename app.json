@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Pelit",
+    "slug": "pelit",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "pelit",
+    "web": { "bundler": "metro" },
+    "android": { "package": "com.pelit.app" },
+    "ios": { "bundleIdentifier": "com.pelit.app" }
+  }
+}
