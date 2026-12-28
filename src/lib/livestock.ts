@@ -1,0 +1,20 @@
+import { User } from '@supabase/supabase-js';
+import { supabase } from './supabase';
+
+export type Animal = { id: string; record_type: 'individual' | 'group'; species_name: string; identifier: string | null; sex: 'female' | 'male' | 'unknown' | null; status: 'active' | 'sold' | 'deceased' | 'transferred'; quantity: number; acquired_on: string | null; notes: string | null };
+
+export async function listAnimals(farmId: string): Promise<Animal[]> {
+  if (!supabase) return [];
+  const { data, error } = await supabase.from('livestock_animals').select('id, record_type, species_name, identifier, sex, status, quantity, acquired_on, notes').eq('farm_id', farmId).order('created_at', { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as Animal[];
+}
+
+export async function createAnimal(user: User, farmId: string, recordType: Animal['record_type'], speciesName: string, identifier: string, sex: NonNullable<Animal['sex']>, quantity: string, acquiredOn: string, notes: string): Promise<Animal> {
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const parsedQuantity = Number(quantity || '1');
+  if (!Number.isInteger(parsedQuantity) || parsedQuantity <= 0) throw new Error('Quantity must be a positive whole number.');
+  const { data, error } = await supabase.from('livestock_animals').insert({ farm_id: farmId, record_type: recordType, species_name: speciesName.trim(), identifier: identifier.trim() || null, sex, quantity: parsedQuantity, acquired_on: acquiredOn.trim() || null, notes: notes.trim() || null, created_by: user.id }).select('id, record_type, species_name, identifier, sex, status, quantity, acquired_on, notes').single();
+  if (error) throw error;
+  return data as Animal;
+}
