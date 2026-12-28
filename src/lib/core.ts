@@ -19,10 +19,10 @@ export async function signOut() {
 
 export async function getMyFarm(user: User): Promise<Farm | null> {
   if (!supabase) return null;
-  const { data, error } = await supabase.from('memberships').select('farm:farms(name, type)').eq('user_id', user.id).eq('status', 'active').limit(1).maybeSingle();
+  const { data, error } = await supabase.from('memberships').select('farm:farms(id, name, type)').eq('user_id', user.id).eq('status', 'active').limit(1).maybeSingle();
   if (error) throw error;
   const farm = Array.isArray(data?.farm) ? data?.farm[0] : data?.farm;
-  return farm ? { name: farm.name, type: farm.type } as Farm : null;
+  return farm ? { id: farm.id, name: farm.name, type: farm.type } as Farm : null;
 }
 
 export async function createFarmForUser(user: User, farm: Farm) {
