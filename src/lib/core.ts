@@ -25,13 +25,15 @@ export async function getMyFarm(user: User): Promise<Farm | null> {
   return farm ? { id: farm.id, name: farm.name, type: farm.type } as Farm : null;
 }
 
-export async function createFarmForUser(user: User, farm: Farm) {
+export async function createFarmForUser(_user: User, farm: Farm) {
   if (!supabase) throw new Error('Supabase is not configured.');
-  const { data: organisation, error: organisationError } = await supabase.from('organisations').insert({ name: farm.name, created_by: user.id }).select('id').single();
-  if (organisationError) throw organisationError;
-  const { data: createdFarm, error: farmError } = await supabase.from('farms').insert({ organisation_id: organisation.id, name: farm.name, type: farm.type, country_code: 'TZ', created_by: user.id }).select('id').single();
-  if (farmError) throw farmError;
-  const { error: membershipError } = await supabase.from('memberships').insert({ organisation_id: organisation.id, farm_id: createdFarm.id, user_id: user.id, role: 'owner', status: 'active' });
-  if (membershipError) throw membershipError;
-  return farm;
+
+  const { data, error } = await supabase.rpc('create_farm_for_user', {
+    p_name: farm.name.trim(),
+    p_type: farm.type,
+  }).single();
+  if (error) throw error;
+  const createdFarm = data as { id: string } | null;
+  if (!createdFarm?.id) throw new Error('Farm setup did not return a farm.');
+  return { ...farm, id: createdFarm.id };
 }
