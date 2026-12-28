@@ -1,0 +1,1306 @@
+.pelit-site {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  --paper: #f6f0e8;
+  --ink: #3e3026;
+  --muted: #766555;
+  --brown: #895235;
+  --line: #e4d8ca;
+  --clay: #e9d8c3;
+  height: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #fffefa;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+.pelit-site *,
+.pelit-site *::before,
+.pelit-site *::after {
+  box-sizing: border-box;
+}
+.pelit-site :where(h1, h2, h3, p, ul, dl, dd) {
+  margin: 0;
+}
+.pelit-site :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.pelit-site :where(a) {
+  color: inherit;
+  text-underline-offset: 5px;
+}
+.pelit-site :where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 5px;
+}
+.pelit-site button {
+  cursor: pointer;
+}
+.pelit-site button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.pelit-site .wrap {
+  width: min(1184px, calc(100% - 96px));
+  margin-inline: auto;
+}
+.pelit-site .muted {
+  color: var(--muted);
+}
+.pelit-site .eyebrow {
+  color: var(--brown);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 1.7px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.pelit-site h1,
+.pelit-site h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -1.7px;
+}
+.pelit-site h1 {
+  font-size: clamp(48px, 5.7vw, 80px);
+  line-height: 1.08;
+}
+.pelit-site h2 {
+  font-size: clamp(32px, 3.5vw, 48px);
+  line-height: 1.16;
+}
+.pelit-site h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.pelit-site em {
+  color: var(--brown);
+  font-weight: 400;
+}
+.pelit-site .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  transition: background-color 150ms ease;
+}
+.pelit-site .button-dark {
+  background: var(--brown);
+  color: #fff;
+}
+.pelit-site .button-dark:hover {
+  background: #6a3e28;
+}
+.pelit-site .button-outline {
+  background: transparent;
+  border-color: #cdb8a3;
+}
+.pelit-site .button-outline:hover {
+  background: #f1e7db;
+}
+.pelit-site .button-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.pelit-site .text-link {
+  display: inline-block;
+  color: var(--brown);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration-thickness: 1px;
+  margin-top: 16px;
+}
+.pelit-site .text-link:hover {
+  color: #603d2b;
+}
+.pelit-site .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip: rect(0, 0, 0, 0);
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+}
+.pelit-site .skip-link {
+  position: absolute;
+  z-index: 50;
+  top: -100px;
+  left: 20px;
+  padding: 12px 20px;
+  background: #fff;
+  border: 2px solid var(--brown);
+}
+.pelit-site .skip-link:focus {
+  top: 12px;
+}
+.pelit-site main:focus {
+  outline: none;
+}
+.pelit-site .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: #fffefa;
+}
+.pelit-site .header-inner {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.pelit-site .site-wordmark {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  text-decoration: none;
+  line-height: 1;
+}
+.pelit-site .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: auto;
+}
+.pelit-site .desktop-nav > a,
+.pelit-site .resources > button {
+  text-decoration: none;
+  font-size: 14px;
+  color: #5f4d3f;
+}
+.pelit-site .desktop-nav > a:hover,
+.pelit-site .desktop-nav .current {
+  color: var(--brown);
+  text-decoration: underline;
+}
+.pelit-site .resources {
+  position: relative;
+}
+.pelit-site .resources > button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 0;
+  background: none;
+  padding: 14px 0;
+}
+.pelit-site .chevron {
+  width: 6px;
+  height: 6px;
+  border-bottom: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -4px;
+}
+.pelit-site .resource-menu {
+  position: absolute;
+  right: -20px;
+  top: 54px;
+  width: 244px;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  padding: 10px;
+  box-shadow: 0 12px 24px #3e30260c;
+}
+.pelit-site .resource-menu a {
+  display: block;
+  padding: 12px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.pelit-site .resource-menu a:hover {
+  background: var(--paper);
+}
+.pelit-site .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: 12px;
+}
+.pelit-site .header-signin {
+  font-size: 14px;
+  text-decoration: none;
+}
+.pelit-site .header-actions .button {
+  min-height: 44px;
+  padding: 10px 18px;
+}
+.pelit-site .menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 3px;
+  font-size: 14px;
+}
+.pelit-site .mobile-navigation {
+  display: grid;
+  padding-block: 16px 28px;
+  gap: 0;
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+}
+.pelit-site .mobile-navigation > a {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.pelit-site .mobile-navigation .button {
+  margin-top: 16px;
+}
+.pelit-site .hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding-block: 82px 90px;
+}
+.pelit-site .hero-copy .eyebrow {
+  margin-bottom: 28px;
+}
+.pelit-site .hero-description {
+  max-width: 420px;
+  margin-block: 28px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.pelit-site .hero-note {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 420px;
+}
+.pelit-site .hero-note a {
+  color: var(--brown);
+}
+.pelit-site .farm-index {
+  background: var(--clay);
+  padding: 32px 36px 28px;
+  border: 1px solid #dcc5aa;
+  position: relative;
+  margin-bottom: 18px;
+}
+.pelit-site .farm-index::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  right: -16px;
+  top: 15px;
+  bottom: -16px;
+  z-index: -1;
+  border: 1px solid var(--line);
+}
+.pelit-site .index-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #c9ad8e;
+  font-size: 10px;
+  letter-spacing: 1.9px;
+  color: #6c503a;
+}
+.pelit-site .index-title {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 3.5vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -1.3px;
+  padding-block: 34px;
+}
+.pelit-site .index-lines > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 13px;
+  border-top: 1px solid #c9ad8e;
+  color: #614731;
+  font-size: 14px;
+}
+.pelit-site .index-mark {
+  display: block;
+  width: 12px;
+  height: 1px;
+  background: #9d7b5e;
+}
+.pelit-site .index-foot {
+  border-top: 1px solid #c9ad8e;
+  padding-top: 24px;
+  font-size: 11px;
+  color: #71533a;
+}
+.pelit-site .principles {
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+}
+.pelit-site .principles-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-block: 48px;
+}
+.pelit-site .principles h2 {
+  font-size: 30px;
+  letter-spacing: -0.9px;
+}
+.pelit-site .principles h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.pelit-site .principles p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.pelit-site .explorer {
+  padding-block: 92px;
+}
+.pelit-site .section-heading {
+  margin-bottom: 40px;
+}
+.pelit-site .section-heading .eyebrow {
+  margin-bottom: 16px;
+}
+.pelit-site .feature-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 64px;
+}
+.pelit-site .feature-tabs {
+  border-top: 1px solid var(--line);
+}
+.pelit-site .feature-tabs button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 18px 0;
+  min-height: 60px;
+  font-size: 16px;
+  color: var(--muted);
+}
+.pelit-site .feature-tabs button.active {
+  color: var(--brown);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--brown);
+  padding-left: 18px;
+}
+.pelit-site .feature-tabs button:hover {
+  color: var(--brown);
+}
+.pelit-site .feature-panel {
+  background: #f2e9de;
+  padding: 40px;
+  border: 1px solid var(--line);
+}
+.pelit-site .feature-panel h3 {
+  font-family: Georgia, serif;
+  font-size: 35px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+  margin-block: 20px;
+  font-weight: 400;
+}
+.pelit-site .feature-panel > p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 440px;
+}
+.pelit-site .feature-panel ul {
+  padding-left: 18px;
+  margin-block: 24px;
+  font-size: 14px;
+}
+.pelit-site .feature-panel li {
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+.pelit-site .audience-band {
+  background: #5d402e;
+  color: #fff7ed;
+}
+.pelit-site .audience-inner {
+  padding-block: 72px;
+}
+.pelit-site .audience-inner .eyebrow {
+  color: #ddc3a8;
+}
+.pelit-site .audience-inner h2 {
+  font-size: clamp(40px, 4.6vw, 64px);
+  margin-block: 24px;
+}
+.pelit-site .audience-inner > p:not(.eyebrow) {
+  max-width: 550px;
+  color: #e0cdbb;
+  font-size: 17px;
+}
+.pelit-site .farm-types {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  color: #e0cdbb;
+}
+.pelit-site .farm-types span {
+  border-top: 1px solid #93775e;
+  padding-top: 12px;
+  font-size: 14px;
+  min-width: 135px;
+}
+.pelit-site .audience-inner .text-link {
+  color: #fff7ed;
+  margin-top: 32px;
+}
+.pelit-site .language-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding-block: 90px;
+}
+.pelit-site .language-section h2 {
+  margin-top: 20px;
+  font-size: 56px;
+}
+.pelit-site .language-section > div:last-child {
+  padding-top: 36px;
+}
+.pelit-site .language-section p + p {
+  margin-top: 20px;
+}
+.pelit-site .closing {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding-block: 64px;
+  border-top: 1px solid var(--line);
+}
+.pelit-site .closing .eyebrow {
+  font-size: 10px;
+  margin-bottom: 18px;
+}
+.pelit-site .closing-action p {
+  color: var(--muted);
+  margin-bottom: 24px;
+  max-width: 320px;
+}
+.pelit-site .site-footer {
+  border-top: 1px solid var(--line);
+  background: #f1e8dc;
+  margin-top: 24px;
+}
+.pelit-site .footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-block: 56px;
+}
+.pelit-site .footer-brand p {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.pelit-site .footer-brand .footer-location {
+  font-size: 12px;
+  margin-top: 16px;
+}
+.pelit-site .footer-grid nav h2 {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.pelit-site .footer-grid nav a {
+  display: block;
+  text-decoration: none;
+  font-size: 13px;
+  margin-block: 11px;
+  color: var(--muted);
+}
+.pelit-site .footer-grid nav a:hover {
+  text-decoration: underline;
+  color: var(--brown);
+}
+.pelit-site .footer-bottom {
+  padding-block: 22px;
+  border-top: 1px solid #dac9b7;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.pelit-site .page-intro {
+  padding-block: 76px 58px;
+  border-bottom: 1px solid var(--line);
+}
+.pelit-site .page-intro h1 {
+  max-width: 870px;
+  font-size: clamp(44px, 5.5vw, 72px);
+  margin-top: 24px;
+}
+.pelit-site .intro-copy {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.8;
+  margin-top: 28px;
+}
+.pelit-site .story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding-block: 64px;
+}
+.pelit-site .story h2 {
+  font-size: 36px;
+}
+.pelit-site .story p {
+  color: var(--muted);
+}
+.pelit-site .story p + p {
+  margin-top: 22px;
+}
+.pelit-site .story h3 {
+  margin-block: 32px 14px;
+}
+.pelit-site .values {
+  padding-bottom: 64px;
+}
+.pelit-site .values > h2 {
+  margin-block: 24px;
+}
+.pelit-site .values article {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 64px;
+  padding-block: 24px;
+}
+.pelit-site .values article p {
+  color: var(--muted);
+}
+.pelit-site .feature-list {
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+.pelit-site .feature-list article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding-block: 54px;
+  border-bottom: 1px solid var(--line);
+}
+.pelit-site .feature-list h2 {
+  margin-top: 18px;
+  font-size: 38px;
+  max-width: 400px;
+}
+.pelit-site .feature-list article > div:last-child > p:first-child {
+  color: var(--muted);
+}
+.pelit-site .plain-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 22px;
+}
+.pelit-site .plain-list li {
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.pelit-site .planned {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.pelit-site .planned span {
+  color: var(--brown);
+  font-weight: 600;
+  margin-right: 6px;
+}
+.pelit-site .audience-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 64px;
+  padding-block: 24px;
+}
+.pelit-site .audience-list article {
+  padding-block: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.pelit-site .audience-list h2 {
+  font-size: 36px;
+  margin-block: 20px;
+  max-width: 420px;
+}
+.pelit-site .audience-list article > p:last-child {
+  color: var(--muted);
+}
+.pelit-site .simple-cta {
+  text-align: center;
+  padding-block: 64px;
+}
+.pelit-site .simple-cta p {
+  margin-block: 20px;
+  color: var(--muted);
+}
+.pelit-site .simple-cta .button {
+  margin-top: 24px;
+}
+.pelit-site .reading {
+  max-width: 760px;
+  padding-block: 44px 80px;
+}
+.pelit-site .reading h2 {
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.4px;
+  margin-block: 32px 16px;
+}
+.pelit-site .reading p {
+  margin-bottom: 20px;
+  color: var(--muted);
+}
+.pelit-site .reading .button-row {
+  margin-top: 28px;
+}
+.pelit-site .reading .text-link {
+  margin-top: 0;
+}
+.pelit-site .availability-note {
+  padding: 24px 28px;
+  background: var(--paper);
+  border-left: 3px solid var(--brown);
+  margin-bottom: 40px;
+}
+.pelit-site .availability-note p {
+  color: var(--muted);
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+.pelit-site .availability-note strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pelit-site .pricing-panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 52px;
+  margin-block: 48px 0;
+}
+.pelit-site .pricing-panel h2 {
+  margin-block: 18px;
+}
+.pelit-site .pricing-panel > p:not(.eyebrow) {
+  max-width: 550px;
+  color: var(--muted);
+}
+.pelit-site .pricing-panel .button {
+  margin-top: 28px;
+}
+.pelit-site .pricing-panel .pricing-foot {
+  font-size: 12px;
+  margin-top: 20px;
+}
+.pelit-site .roadmap {
+  padding-block: 44px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px 64px;
+}
+.pelit-site .roadmap .availability-note {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.pelit-site .roadmap article {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.pelit-site .tag {
+  display: inline-block;
+  color: var(--brown);
+  font-size: 12px;
+  border: 1px solid var(--line);
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+.pelit-site .roadmap h2 {
+  font-size: 34px;
+  margin-block: 16px;
+}
+.pelit-site .roadmap article p {
+  color: var(--muted);
+}
+.pelit-site .faq-list {
+  max-width: 880px;
+  padding-top: 24px;
+}
+.pelit-site .faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+.pelit-site .faq-list summary {
+  position: relative;
+  cursor: pointer;
+  padding: 24px 40px 24px 0;
+  font-size: 18px;
+  list-style: none;
+  line-height: 1.5;
+}
+.pelit-site .faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.pelit-site .faq-list summary::after {
+  content: "+";
+  position: absolute;
+  right: 8px;
+  font-size: 24px;
+  font-weight: 300;
+  top: 19px;
+  color: var(--brown);
+}
+.pelit-site .faq-list details[open] summary::after {
+  content: "−";
+}
+.pelit-site .faq-list details > p {
+  max-width: 720px;
+  color: var(--muted);
+  padding-bottom: 26px;
+}
+.pelit-site .contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 80px;
+  padding-block: 60px 72px;
+}
+.pelit-site .contact-details h2 {
+  font-size: 36px;
+  max-width: 320px;
+}
+.pelit-site .contact-details dl {
+  margin-block: 32px;
+}
+.pelit-site .contact-details dt {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 26px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.pelit-site .contact-details dd {
+  margin-top: 8px;
+  font-size: 18px;
+}
+.pelit-site .contact-details .muted {
+  font-size: 14px;
+  max-width: 320px;
+}
+.pelit-site .site-form {
+  padding: 36px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.pelit-site .site-form h2 {
+  font-size: 32px;
+  letter-spacing: -0.8px;
+  margin-bottom: 16px;
+}
+.pelit-site .site-form > .muted {
+  font-size: 14px;
+  margin-bottom: 26px;
+}
+.pelit-site .site-form > label:not(.consent) {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-block: 20px 8px;
+}
+.pelit-site .optional {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.pelit-site .site-form :where(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 12px;
+  border: 1px solid #cdbba9;
+  border-radius: 3px;
+  background: #fff;
+  font-size: 16px;
+}
+.pelit-site .site-form textarea {
+  resize: vertical;
+}
+.pelit-site .site-form select {
+  appearance: none;
+  padding-right: 36px;
+}
+.pelit-site .select-wrap {
+  position: relative;
+}
+.pelit-site .select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.pelit-site .site-form .consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-block: 24px;
+}
+.pelit-site .consent input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: var(--brown);
+}
+.pelit-site .field-help {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.pelit-site .form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.pelit-site .form-error {
+  color: #9e352b;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.pelit-site .form-success {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 40px;
+  align-self: start;
+}
+.pelit-site .form-success h2 {
+  margin-block: 24px;
+}
+.pelit-site .form-success > p:not(.eyebrow) {
+  color: var(--muted);
+}
+.pelit-site .coming-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 72px;
+  padding-block: 80px;
+  align-items: start;
+}
+.pelit-site .coming-layout h1 {
+  font-size: clamp(44px, 4.8vw, 68px);
+  margin-block: 28px;
+}
+.pelit-site .coming-layout .intro-copy {
+  font-size: 17px;
+  max-width: 480px;
+}
+.pelit-site .coming-note {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 430px;
+  margin-block: 24px;
+}
+.pelit-site .policy-note {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+@media (min-width: 980px) {
+  .pelit-site .mobile-navigation {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .pelit-site .desktop-nav {
+    gap: 20px;
+  }
+  .pelit-site .header-inner {
+    gap: 24px;
+  }
+  .pelit-site .header-actions {
+    gap: 18px;
+    margin-left: 0;
+  }
+  .pelit-site .hero {
+    gap: 48px;
+  }
+  .pelit-site .farm-index {
+    padding-inline: 28px;
+  }
+  .pelit-site .principles-inner {
+    gap: 24px;
+  }
+}
+@media (max-width: 979px) {
+  .pelit-site .wrap {
+    width: calc(100% - 64px);
+  }
+  .pelit-site .desktop-nav,
+  .pelit-site .header-access {
+    display: none;
+  }
+  .pelit-site .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+  .pelit-site .header-inner {
+    min-height: 78px;
+  }
+  .pelit-site .hero {
+    gap: 36px;
+    padding-block: 56px 64px;
+  }
+  .pelit-site .hero h1 {
+    font-size: 56px;
+  }
+  .pelit-site .hero-description {
+    font-size: 16px;
+  }
+  .pelit-site .farm-index {
+    padding: 24px;
+  }
+  .pelit-site .index-title {
+    font-size: 36px;
+  }
+  .pelit-site .index-top {
+    font-size: 9px;
+    gap: 8px;
+    letter-spacing: 1px;
+  }
+  .pelit-site .principles-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .pelit-site .feature-layout,
+  .pelit-site .story,
+  .pelit-site .feature-list article,
+  .pelit-site .language-section,
+  .pelit-site .closing {
+    gap: 40px;
+  }
+  .pelit-site .feature-panel {
+    padding: 28px;
+  }
+  .pelit-site .feature-panel h3 {
+    font-size: 30px;
+  }
+  .pelit-site .footer-grid {
+    gap: 28px;
+  }
+  .pelit-site .contact-layout,
+  .pelit-site .coming-layout {
+    gap: 36px;
+  }
+  .pelit-site .site-form {
+    padding: 24px;
+  }
+}
+@media (max-width: 680px) {
+  .pelit-site .wrap {
+    width: calc(100% - 40px);
+  }
+  .pelit-site .site-wordmark {
+    font-size: 32px;
+  }
+  .pelit-site .header-inner {
+    min-height: 72px;
+  }
+  .pelit-site .header-actions {
+    gap: 20px;
+  }
+  .pelit-site h1 {
+    letter-spacing: -1.4px;
+  }
+  .pelit-site .hero {
+    grid-template-columns: 1fr;
+    padding-block: 44px 56px;
+    gap: 48px;
+  }
+  .pelit-site .hero h1 {
+    font-size: clamp(48px, 11vw, 64px);
+  }
+  .pelit-site .hero-copy .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    margin-bottom: 24px;
+  }
+  .pelit-site .hero-description {
+    font-size: 16px;
+    margin-block: 24px;
+    max-width: 360px;
+  }
+  .pelit-site .button-row {
+    gap: 10px;
+  }
+  .pelit-site .button-row .button {
+    padding-inline: 18px;
+  }
+  .pelit-site .farm-index {
+    margin-right: 12px;
+    padding: 28px;
+  }
+  .pelit-site .index-title {
+    font-size: 38px;
+    padding-block: 28px;
+  }
+  .pelit-site .index-top {
+    font-size: 10px;
+  }
+  .pelit-site .principles-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 36px;
+  }
+  .pelit-site .principles h2 br {
+    display: none;
+  }
+  .pelit-site .principles p {
+    font-size: 15px;
+  }
+  .pelit-site .principles h3 {
+    margin-bottom: 8px;
+  }
+  .pelit-site .explorer {
+    padding-block: 56px;
+  }
+  .pelit-site .section-heading {
+    margin-bottom: 28px;
+  }
+  .pelit-site .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+  }
+  .pelit-site .feature-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .pelit-site .feature-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: 0;
+  }
+  .pelit-site .feature-tabs button {
+    width: auto;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    padding: 9px 12px;
+    font-size: 12px;
+    border-radius: 3px;
+  }
+  .pelit-site .feature-tabs button.active {
+    padding-left: 12px;
+    box-shadow: none;
+    background: var(--paper);
+    border-color: #b28d6e;
+  }
+  .pelit-site .feature-panel {
+    padding: 26px;
+  }
+  .pelit-site .feature-panel h3 {
+    font-size: 32px;
+  }
+  .pelit-site .audience-inner {
+    padding-block: 52px;
+  }
+  .pelit-site .audience-inner > p:not(.eyebrow) {
+    font-size: 16px;
+  }
+  .pelit-site .farm-types {
+    gap: 16px;
+  }
+  .pelit-site .farm-types span {
+    min-width: 110px;
+    font-size: 13px;
+  }
+  .pelit-site .language-section {
+    grid-template-columns: 1fr;
+    padding-block: 56px;
+    gap: 28px;
+  }
+  .pelit-site .language-section h2 {
+    font-size: 48px;
+  }
+  .pelit-site .language-section > div:last-child {
+    padding-top: 0;
+  }
+  .pelit-site .closing {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 40px;
+  }
+  .pelit-site .closing-action p {
+    max-width: 100%;
+  }
+  .pelit-site .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding-block: 40px;
+  }
+  .pelit-site .footer-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 4px;
+  }
+  .pelit-site .footer-grid nav a {
+    font-size: 14px;
+    margin-block: 14px;
+  }
+  .pelit-site .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .pelit-site .page-intro {
+    padding-block: 44px 36px;
+  }
+  .pelit-site .page-intro h1 {
+    font-size: 44px;
+  }
+  .pelit-site .intro-copy {
+    font-size: 16px;
+    margin-top: 24px;
+  }
+  .pelit-site .story {
+    grid-template-columns: 1fr;
+    padding-block: 40px;
+    gap: 24px;
+  }
+  .pelit-site .story h2 {
+    font-size: 32px;
+  }
+  .pelit-site .values {
+    padding-bottom: 32px;
+  }
+  .pelit-site .values article {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pelit-site .feature-list article {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 36px;
+  }
+  .pelit-site .feature-list h2 {
+    font-size: 34px;
+  }
+  .pelit-site .audience-list {
+    grid-template-columns: 1fr;
+  }
+  .pelit-site .audience-list article {
+    padding-block: 32px;
+  }
+  .pelit-site .audience-list h2 {
+    font-size: 32px;
+  }
+  .pelit-site .simple-cta {
+    padding-block: 40px;
+  }
+  .pelit-site .reading {
+    padding-block: 32px 40px;
+  }
+  .pelit-site .availability-note {
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+  .pelit-site .pricing-panel {
+    padding: 28px 24px;
+    margin-top: 32px;
+  }
+  .pelit-site .roadmap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 32px;
+  }
+  .pelit-site .roadmap h2 {
+    font-size: 32px;
+  }
+  .pelit-site .faq-list summary {
+    font-size: 16px;
+    padding-block: 22px;
+  }
+  .pelit-site .faq-list details > p {
+    font-size: 15px;
+  }
+  .pelit-site .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 36px;
+  }
+  .pelit-site .site-form {
+    padding: 24px 20px;
+  }
+  .pelit-site .site-form h2 {
+    font-size: 30px;
+  }
+  .pelit-site .site-form > .button {
+    width: 100%;
+  }
+  .pelit-site .coming-layout {
+    grid-template-columns: 1fr;
+    padding-block: 44px;
+    gap: 32px;
+  }
+  .pelit-site .coming-layout h1 {
+    font-size: 48px;
+  }
+  .pelit-site .coming-layout .intro-copy {
+    font-size: 16px;
+  }
+  .pelit-site .form-success {
+    padding: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pelit-site *,
+  .pelit-site *::before,
+  .pelit-site *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -20,13 +20,17 @@ import { Wordmark } from "./Workspace";
 export function AuthScreen({
   copy,
   onLanguage,
+  initialRegister = false,
+  onHome,
 }: {
   copy: any;
   onLanguage: () => void;
+  initialRegister?: boolean;
+  onHome?: () => void;
 }) {
   const wide = useWindowDimensions().width >= 900;
   const sw = copy.switchLanguage === "English";
-  const [register, setRegister] = useState(false);
+  const [register, setRegister] = useState(initialRegister);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -103,7 +107,20 @@ export function AuthScreen({
           keyboardShouldPersistTaps="handled"
         >
           <View style={s.top}>
-            {!wide ? <Wordmark /> : <View />}
+            {onHome ? (
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel="Back to the Pelit website"
+                onPress={onHome}
+                style={s.language}
+              >
+                <Text style={s.languageText}>Pelit website</Text>
+              </Pressable>
+            ) : !wide ? (
+              <Wordmark />
+            ) : (
+              <View />
+            )}
             <Pressable
               accessibilityRole="button"
               onPress={onLanguage}

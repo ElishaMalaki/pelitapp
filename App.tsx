@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Pressable,
+  Platform,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -65,10 +66,39 @@ import { Dashboard } from "./src/ui/Dashboard";
 import { Records } from "./src/ui/Records";
 import { ReportsScreen } from "./src/ui/Reports";
 import { AuthScreen } from "./src/ui/Auth";
+import { PublicSite } from "./src/site/PublicSite";
+import { useSiteRoute } from "./src/site/routes";
 
 const types: Farm["type"][] = ["crop", "livestock", "mixed"];
 
 export default function App() {
+  const { route, navigate } = useSiteRoute();
+  useEffect(() => {
+    if (
+      Platform.OS === "web" &&
+      (route === "/app" || route === "/app/register")
+    ) {
+      document.title = "Pelit — Farm workspace";
+    }
+  }, [route]);
+  if (Platform.OS === "web" && route !== "/app" && route !== "/app/register") {
+    return <PublicSite route={route} navigate={navigate} />;
+  }
+  return (
+    <FarmApplication
+      initialRegister={route === "/app/register"}
+      onHome={Platform.OS === "web" ? () => navigate("/") : undefined}
+    />
+  );
+}
+
+function FarmApplication({
+  initialRegister,
+  onHome,
+}: {
+  initialRegister: boolean;
+  onHome?: () => void;
+}) {
   const [language, setLanguage] = useState<Language>("en");
   const [session, setSession] = useState<Session | null>(null);
   const [farm, setFarm] = useState<Farm | null>(null);
@@ -211,6 +241,9 @@ export default function App() {
   if (!session)
     return (
       <AuthScreen
+        key={initialRegister ? "register" : "login"}
+        initialRegister={initialRegister}
+        onHome={onHome}
         copy={copy}
         onLanguage={() => setLanguage(language === "en" ? "sw" : "en")}
       />
