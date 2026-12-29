@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import {
   Pressable,
   SafeAreaView,
@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../theme";
+import { Farm } from "../storage";
 
 export type Destination =
   "dashboard" | "records" | "tasks" | "reports" | "team";
@@ -16,6 +17,9 @@ type Props = {
   children: ReactNode;
   active: Destination;
   farmName: string;
+  farms: Farm[];
+  selectedFarmId?: string;
+  onSelectFarm: (id: string) => void;
   email: string;
   language: "en" | "sw";
   onNavigate: (destination: Destination) => void;
@@ -45,6 +49,9 @@ export function Workspace({
   children,
   active,
   farmName,
+  farms,
+  selectedFarmId,
+  onSelectFarm,
   email,
   language,
   onNavigate,
@@ -56,6 +63,7 @@ export function Workspace({
 }: Props) {
   const wide = useWindowDimensions().width >= 1024;
   const sw = language === "sw";
+  const [farmMenuOpen, setFarmMenuOpen] = useState(false);
   const links = navigation.map((item) => (
     <Pressable
       key={item.id}
@@ -94,12 +102,39 @@ export function Workspace({
               {sw ? "USIMAMIZI WA SHAMBA" : "FARM MANAGEMENT"}
             </Text>
             <View style={s.farm}>
-              <Text numberOfLines={2} style={s.farmName}>
-                {farmName}
-              </Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setFarmMenuOpen(!farmMenuOpen)}
+              >
+                <Text numberOfLines={2} style={s.farmName}>
+                  {farmName} {farms.length > 1 ? "⌄" : ""}
+                </Text>
+              </Pressable>
               <Text style={s.caption}>
                 {sw ? "Eneo la kazi" : "Farm workspace"}
               </Text>
+              {farmMenuOpen &&
+                farms.length > 1 &&
+                farms.map((item) => (
+                  <Pressable
+                    key={item.id}
+                    accessibilityRole="button"
+                    onPress={() => {
+                      if (item.id) onSelectFarm(item.id);
+                      setFarmMenuOpen(false);
+                    }}
+                    style={s.farmOption}
+                  >
+                    <Text
+                      style={[
+                        s.caption,
+                        item.id === selectedFarmId && s.selectedText,
+                      ]}
+                    >
+                      {item.name}
+                    </Text>
+                  </Pressable>
+                ))}
             </View>
             <View accessibilityRole="tablist" style={s.sideLinks}>
               {links}
@@ -128,6 +163,16 @@ export function Workspace({
               <Wordmark />
             )}
             <View style={s.account}>
+              {!wide && farms.length > 1 && (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Switch farm"
+                  onPress={() => setFarmMenuOpen(!farmMenuOpen)}
+                  style={s.language}
+                >
+                  <Text style={s.languageText}>{farmName} ⌄</Text>
+                </Pressable>
+              )}
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={
@@ -153,6 +198,30 @@ export function Workspace({
               </Pressable>
             </View>
           </View>
+          {!wide && farmMenuOpen && farms.length > 1 && (
+            <View style={s.mobileFarmMenu}>
+              {farms.map((item) => (
+                <Pressable
+                  key={item.id}
+                  accessibilityRole="button"
+                  onPress={() => {
+                    if (item.id) onSelectFarm(item.id);
+                    setFarmMenuOpen(false);
+                  }}
+                  style={s.farmOption}
+                >
+                  <Text
+                    style={[
+                      s.caption,
+                      item.id === selectedFarmId && s.selectedText,
+                    ]}
+                  >
+                    {item.name}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
           {(recordsLoading || recordsError) && (
             <View accessibilityLiveRegion="polite" style={s.notice}>
               <Text style={s.noticeText}>
@@ -219,6 +288,13 @@ const s = StyleSheet.create({
     paddingVertical: 20,
     marginTop: 36,
     marginBottom: 24,
+  },
+  farmOption: { minHeight: 38, justifyContent: "center", paddingHorizontal: 6 },
+  mobileFarmMenu: {
+    paddingHorizontal: 20,
+    backgroundColor: colors.card,
+    borderBottomWidth: 1,
+    borderColor: colors.border,
   },
   farmName: {
     color: colors.ink,

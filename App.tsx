@@ -15,7 +15,7 @@ import { Session } from "@supabase/supabase-js";
 import { colors, spacing } from "./src/theme";
 import { Language, t } from "./src/i18n";
 import { Farm } from "./src/storage";
-import { createFarmForUser, getMyFarm, signOut } from "./src/lib/core";
+import { createFarmForUser, listMyFarms, signOut } from "./src/lib/core";
 import { isSupabaseConfigured, supabase } from "./src/lib/supabase";
 import {
   createCropActivity,
@@ -66,6 +66,7 @@ import { Dashboard } from "./src/ui/Dashboard";
 import { Records } from "./src/ui/Records";
 import { ReportsScreen } from "./src/ui/Reports";
 import { AuthScreen } from "./src/ui/Auth";
+import { FinanceWorkspace } from "./src/ui/FinanceWorkspace";
 import { PublicSite } from "./src/site/PublicSite";
 import { useSiteRoute } from "./src/site/routes";
 
@@ -102,6 +103,9 @@ function FarmApplication({
   const [language, setLanguage] = useState<Language>("en");
   const [session, setSession] = useState<Session | null>(null);
   const [farm, setFarm] = useState<Farm | null>(null);
+  const [farms, setFarms] = useState<Farm[]>([]);
+  const [farmLoading, setFarmLoading] = useState(false);
+  const [farmError, setFarmError] = useState("");
   const [fields, setFields] = useState<Field[]>([]);
   const [cycles, setCycles] = useState<CropCycle[]>([]);
   const [activities, setActivities] = useState<CropActivity[]>([]);
@@ -156,12 +160,33 @@ function FarmApplication({
   useEffect(() => {
     if (!session?.user) {
       setFarm(null);
+      setFarms([]);
       return;
     }
-    getMyFarm(session.user)
-      .then(setFarm)
-      .catch(() => setFarm(null));
-  }, [session]);
+    let active = true;
+    setFarmLoading(true);
+    setFarmError("");
+    listMyFarms(session.user)
+      .then((available) => {
+        if (!active) return;
+        setFarms(available);
+        setFarm(
+          (current) =>
+            available.find((item) => item.id === current?.id) ??
+            available[0] ??
+            null,
+        );
+      })
+      .catch((error) => {
+        if (active) setFarmError(error.message ?? "Could not load farms.");
+      })
+      .finally(() => {
+        if (active) setFarmLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [session?.user.id]);
 
   useEffect(() => {
     setFields([]);
@@ -248,12 +273,21 @@ function FarmApplication({
         onLanguage={() => setLanguage(language === "en" ? "sw" : "en")}
       />
     );
+  if (farmLoading)
+    return (
+      <MessageScreen title="Loading farms" body="Checking your farm access…" />
+    );
+  if (farmError)
+    return <MessageScreen title="Farm access unavailable" body={farmError} />;
   if (!farm)
     return (
       <FarmSetup
         copy={copy}
         user={session.user}
-        onCreated={setFarm}
+        onCreated={(created: Farm) => {
+          setFarms([created]);
+          setFarm(created);
+        }}
         onLanguage={() => setLanguage(language === "en" ? "sw" : "en")}
       />
     );
@@ -386,16 +420,14 @@ function FarmApplication({
       );
     if (screen === "finance")
       return (
-        <FinanceScreen
-          copy={copy}
+        <FinanceWorkspace
+          key={farm.id}
           farm={farm}
           user={session.user}
-          transactions={financeTransactions}
-          onCreated={(transaction: FinanceTransaction) =>
-            setFinanceTransactions([transaction, ...financeTransactions])
-          }
+          animals={animals}
+          team={teamMembers}
+          legacy={financeTransactions}
           onBack={() => setScreen("dashboard")}
-          onLanguage={() => setLanguage(language === "en" ? "sw" : "en")}
         />
       );
     if (screen === "tasks")
@@ -492,6 +524,15 @@ function FarmApplication({
       onRetry={() => setReload((value) => value + 1)}
       active={active}
       farmName={farm.name}
+      farms={farms}
+      selectedFarmId={farm.id}
+      onSelectFarm={(id) => {
+        const chosen = farms.find((item) => item.id === id);
+        if (chosen) {
+          setFarm(chosen);
+          setScreen("dashboard");
+        }
+      }}
       email={session.user.email ?? ""}
       language={language}
       onNavigate={setScreen}
