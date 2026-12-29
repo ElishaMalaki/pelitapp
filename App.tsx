@@ -67,6 +67,7 @@ import { Records } from "./src/ui/Records";
 import { ReportsScreen } from "./src/ui/Reports";
 import { AuthScreen } from "./src/ui/Auth";
 import { FinanceWorkspace } from "./src/ui/FinanceWorkspace";
+import { LivestockWorkspace } from "./src/ui/LivestockWorkspace";
 import { PublicSite } from "./src/site/PublicSite";
 import { useSiteRoute } from "./src/site/routes";
 
@@ -371,17 +372,16 @@ function FarmApplication({
       );
     if (screen === "livestock")
       return (
-        <LivestockScreen
-          copy={copy}
+        <LivestockWorkspace
+          key={farm.id}
           farm={farm}
           user={session.user}
-          animals={animals}
-          onCreated={(animal: Animal) => {
-            setAnimals([animal, ...animals]);
-            setScreen("dashboard");
-          }}
           onBack={() => setScreen("dashboard")}
-          onLanguage={() => setLanguage(language === "en" ? "sw" : "en")}
+          onChanged={() => setReload((value) => value + 1)}
+          role={
+            teamMembers.find((member) => member.user_id === session.user.id)
+              ?.role ?? null
+          }
         />
       );
     if (screen === "animalEvent")
